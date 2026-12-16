@@ -72,7 +72,7 @@ def main_5(args: argparse.Namespace) -> None:
 
 def list_main_functions() -> list[str]:
     fns = inspect.getmembers(sys.modules[__name__], inspect.isfunction)
-    return list(elm[0] for elm in fns if elm[0].startswith('main_'))
+    return [fn_name for fn_name, _ in fns if fn_name.startswith('main_')]
 
 
 def parse_args() -> argparse.Namespace:
@@ -86,4 +86,5 @@ def main() -> None:
     getattr(sys.modules[__name__], args.main)(args)
 
 
-main()
+if __name__ == "__main__":
+    main()

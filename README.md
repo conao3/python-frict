@@ -73,9 +73,37 @@ with frict.frict() as print_:
         time.sleep(0.1)
 ```
 
+## Output and Redraw Options
+
+`frict(file=None, overwrite=True)` yields a callable with these options:
+
+- `sep=""` joins arguments without spaces; `end="\n"` ends the frame with a newline. As with `print`, `sep=None` means a space and `end=None` means a newline.
+- `file` sets the default output stream for the context. You can override it per call with `print_(..., file=stream)`. Without either override, each call uses the current `sys.stdout`.
+- `flush=True` flushes the complete update. This is useful when using `end=""` on a buffered stream.
+- `overwrite=True` keeps the default behavior: redraw on any stream. Use `overwrite=None` to redraw only when the destination reports that it is a terminal, or `overwrite=False` to always write plain output without cursor controls.
+
+For example, show progress on standard error while keeping standard output free for data. Redirecting standard error to a log produces plain lines:
+
+```python
+import sys
+from frict import frict
+
+with frict(file=sys.stderr, overwrite=None) as update:
+    update("Starting")
+    update("Done")
+```
+
 ## How It Works
 
-The library uses ANSI escape codes to move the cursor up and clear lines, allowing seamless replacement of terminal output. The context manager tracks line count automatically, so you can focus on what to display rather than how to clear previous content.
+On each redraw, `frict` moves the cursor to the start of the previous frame and clears from there. It tracks frames independently for each stream in a context, and leaves the last frame visible when the context exits. Avoid writing other output to the same terminal while a frame is active. Redraw counts explicit newlines; automatic terminal wrapping and cursor movement embedded in frame text are not tracked.
+
+## Development
+
+Run the test suite from a checkout without installing dependencies:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests
+```
 
 ## Requirements
 
