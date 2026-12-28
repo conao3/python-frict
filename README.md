@@ -3,7 +3,7 @@
 [[https://img.shields.io/github/license/conao3/python-frict]](LICENSE)
 [[https://img.shields.io/github/stars/conao3/python-frict?style=flat]](https://github.com/conao3/python-frict/stargazers)
 
-[./.github/capture1.gif]
+![Capture1](./.github/capture1.gif)
 
 Rendering dynamic terminal output such as spinners, progress bars, or multi-line status panels in Python often pulls in heavy TUI frameworks or requires manual ANSI cursor math. `frict` provides a zero-dependency context manager that lets you overwrite previous terminal lines with a familiar `print`-like function. Each call clears and redraws cleanly in place, keeping CLI scripts small and readable.
 
